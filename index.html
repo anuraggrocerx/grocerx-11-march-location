@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+  <title>GrocerX India</title>
+  <link rel="stylesheet" href="grocerx.css"/>                                                 
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header">
+  <div class="h-top">
+    <div class="h-left">
+      <div class="h-sub">GrocerX India</div>
+      <div class="h-title">DELIVER In 4 Minutes</div>
+      <div class="h-addr"><b>Addr. -</b>&nbsp;Anurag Goswami&nbsp;▼</div>
+    
+    </div>
+  </div>
+  <div id="search-bar">
+    <img src="images/search.png" style="width:20px;height:20px;object-fit:contain;">
+    <input id="si" placeholder=" Search Grocery Items...." oninput="handleSearch(this.value)"/>
+    <div class="sdiv"></div>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<div id="loc-modal" style="display:none;position:fixed;inset:0;z-index:998;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);align-items:flex-end;justify-content:center;">
+  <div style="background:#fff;width:100%;max-width:430px;border-radius:24px 24px 0 0;padding:20px;max-height:85vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <span style="font-size:16px;font-weight:900;color:#0d2d1a;">📍 Select Location</span>
+      <button onclick="closeLocationModal()" style="background:none;border:none;font-size:22px;cursor:pointer;">✕</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <input id="loc-input" placeholder="Search area, street..." style="flex:1;padding:10px 14px;border:1.5px solid #e0f5f0;border-radius:12px;font-size:13px;font-weight:600;outline:none;font-family:inherit;"/>
+      <button onclick="searchLocation()" style="background:#2a9d6a;color:#fff;border:none;border-radius:12px;padding:10px 16px;font-weight:900;font-size:13px;cursor:pointer;">Go</button>
+    </div>
+    <div id="loc-map" style="border-radius:14px;overflow:hidden;margin-bottom:12px;"></div>
+    <button onclick="confirmLocation()" style="width:100%;background:linear-gradient(135deg,#2a9d6a,#1a7a4a);color:#fff;border:none;border-radius:14px;padding:14px;font-weight:900;font-size:15px;cursor:pointer;">✅ Confirm Location</button>
+  </div>
+</div>
+</div>
+</div>
+
+<div id="main">
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <div id="cat-strip"><div class="cs-inner" id="csi"></div></div>
+    <div id="banner-wrap">
+      <div id="banner-slide"></div>
+      <div id="banner-dots"></div>
+    </div>
+    <!-- Best Sellers -->
+    <div class="sec-hdr">
+      <h2>🔥 Best Sellers</h2>
+      <button class="see-all" onclick="selCat('all')">See All</button>
+    </div>
+    <div class="prod-grid" id="pgrid-home"></div>
+    <!-- Category Cards -->
+    <div id="cat-cards">
+      <div class="cr cr1" id="cr1"></div>
+      <div class="cr cr2" id="cr2"></div>
+      <div class="cr cr3" id="cr3"></div>
+    </div>
+    <!-- Scallop -->
+    <div id="scallop">
+      <svg viewBox="0 0 430 36" preserveAspectRatio="none">
+        <ellipse cx="-2"  cy="36" rx="23" ry="23" fill="#f0faf5"/>
+        <ellipse cx="41"  cy="36" rx="23" ry="23" fill="#f0faf5"/>
+        <ellipse cx="84"  cy="36" rx="23" ry="23" fill="#f0faf5"/>
+        <ellipse cx="127" cy="36" rx="23" ry="23" fill="#f0faf5"/>
+        <ellipse cx="170" cy="36" rx="23" ry="23" fill="#f0faf5"/>
+        <ellipse cx="213" cy="36" rx="23" ry="23" fill="#f0faf5"/>
+        <ellipse cx="256" cy="36" rx="23" ry="23" fill="#f0faf5"/>
+        <ellipse cx="299" cy="36" rx="23" ry="23" fill="#f0faf5"/>
+        <ellipse cx="342" cy="36" rx="23" ry="23" fill="#f0faf5"/>
+        <ellipse cx="385" cy="36" rx="23" ry="23" fill="#f0faf5"/>
+        <ellipse cx="428" cy="36" rx="23" ry="23" fill="#f0faf5"/>
+      </svg>
+      <div id="sf"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div id="page-products" class="page">
+    <div id="prod-hdr">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+      <span id="ptitle">Products</span>
+    </div>
+    <div id="fstrip"><div class="fi-inner" id="fsi"></div></div>
+    <div id="pgrid"></div>
+    <div id="nores">
+      <div class="nr-ico">🔍</div>
+      <h3>Kuch nahi mila!</h3>
+    </div>
+  </div>
+
+  <!-- CART -->
+  <div id="page-cart" class="page">
+    <div id="cart-pg">
+      <div class="pg-title">🛒 my Cart</div>
+      <div id="ord-ok"><span class="be">🛵</span><div><b>Order successful 🎉</b><br><small>Order arriving in just 4 minutes ⚡</small></div></div>
+      <div id="c-empty">
+        <div class="ce">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Add some items, then place your order.</p>
+        <button onclick="showPage('home')">🛍️ Continue Shopping</button>
+      </div>
+      <div id="citems"></div>
+      <div id="bill" style="display:none">
+        <h3>📋 Bill Summary</h3>
+        <div class="br"><span>Item Total (MRP)</span><span id="bm">₹0</span></div>
+        <div class="br g" id="sr" style="display:none"><span>🎉 Discount</span><span id="bs">-₹0</span></div>
+        <div class="br"><span>Delivery</span><span style="color:#2e7d32;font-weight:800">FREE ✓</span></div>
+        <div class="bdiv"></div>
+        <div class="br tot"><span>Total</span><span id="bt">₹0</span></div>
+      </div>
+      <button id="ord-btn" onclick="placeOrder()">🛵 place order </button>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div id="page-categories" class="page">
+    <div id="cats-pg">
+      <div class="pg-title" style="padding:16px 0 8px">📦 All Categories</div>
+      <div id="cats-grid"></div>
+    </div>
+  </div>
+
+  <!-- PRINT -->
+  <div id="page-print" class="page">
+    <div id="print-pg">
+      <div class="pg-title" style="padding:16px 0 12px;text-align:center">🖨️ Print Services</div>
+      <div class="prc">
+        <div class="pi">🖨️</div>
+        <h3>Coming Soon!</h3>
+        <p>Print service will be available soon.<br>Stay tuned! 🚀</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="page-profile" class="page">
+    <div id="prof-pg">
+      <div class="pg-title" style="padding:16px 0 12px">👤 My Profile</div>
+      <div class="pcard">
+        <div class="pav">👤</div>
+        <div>
+          <div class="pn2">username.xyz</div>
+          <div class="pph">+91 98765 43210</div>
+          <div class="ppb">⭐ Premium Member</div>
+        </div>
+      </div>
+      <div class="pitem"><span class="pio">📦</span><div class="pt"><b>Orders Details</b><small></small></div><span class="par">›</span></div>
+      <div class="pitem"><span class="pio">📍</span><div class="pt"><b>Address</b><small>Karawal Nagar,Delhi </small></div><span class="par">›</span></div>
+      <div class="pitem"><span class="pio">💳</span><div class="pt"><b>Payment Methods</b><small>UPI · Card · COD</small></div><span class="par">›</span></div>
+      <div class="pitem"><span class="pio">🎁</span><div class="pt"><b>Offers &amp; Coupons</b><small>GROX30 — 30% off!</small></div><span class="par">›</span></div>
+      <div class="pitem"><span class="pio">⚙️</span><div class="pt"><b>Settings</b><small>App preferences</small></div><span class="par">›</span></div>
+      <div class="pitem"><span class="pio">📞</span><div class="pt"><b>Help &amp; Support</b><small>24×7 available</small></div><span class="par">›</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CART PILL -->
+<div id="cpill">
+  <button onclick="showPage('cart')">
+    <div class="pleft"><span class="pcnt" id="pcnt">0</span><span id="ptxt">0 items</span></div>
+    <span id="ppr">₹0 →</span>
+  </button>
+</div>
+
+<!-- BOTTOM NAV:  | CART | GROCERX(center) | CATEGORIES | PRINT -->
+<div id="bnav">
+  <button class="nb" id="nb-cart" onclick="showPage('cart')">
+    <span class="ni"><img src="images/nav-cart.png" style="width:35px;height:30px;object-fit:contain;"><span class="nbadge" id="cbadge">0</span></span>
+    <span class="nl">CART</span>
+  </button>
+
+  <button class="nb" id="nb-print" onclick="showPage('print')">
+    <span class="ni"><img src="images/nav-print.png" style="width:35px;height:30px;object-fit:contain;"></span>
+    <span class="nl">PRINT</span>
+  </button>
+
+  <button class="nb" id="nb-grocerx" onclick="showPage('home')">
+    <div id="hbw"><img src="images/nav-home.png" style="width:45px;height:45px;object-fit:contain;"></div>
+    <span class="nl" style="font-weight:900;color:#2a9d6a;font-size:14px">HOME</span>
+  </button>
+
+  <button class="nb" id="nb-categories" onclick="showPage('categories')">
+    <span class="ni"><img src="images/nav-categories.png" style="width:35px;height:30px;object-fit:contain;"></span>
+    <span class="nl">CATEGORIES</span>
+  </button>
+
+  <button class="nb" id="nb-profile" onclick="showPage('profile')">
+    <span class="ni"><img src="images/nav-profile.png" style="width:35px;height:30px;object-fit:contain;"></span>
+    <span class="nl">PROFILE</span>
+  </button>
+</div>
+
+
+<script src="grocerx.js"></script>
+<style>
+  @keyframes popIn{from{transform:scale(.5);opacity:0;}to{transform:scale(1);opacity:1;}}
+  </style> 
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- ADDRESS MODAL -->
+<div id="loc-modal" style="display:none;position:fixed;inset:0;z-index:997;background:rgba(0,0,0,0.5);align-items:flex-end;justify-content:center;">
+  <div style="background:#f5f5f5;width:100%;max-width:430px;border-radius:24px 24px 0 0;padding:20px;max-height:88vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <span style="font-size:17px;font-weight:900;color:#0d2d1a;">Select delivery location</span>
+      <button onclick="closeLocModal()" style="background:#eee;border:none;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+    <!-- Search -->
+    <div style="background:#fff;border-radius:14px;display:flex;align-items:center;padding:12px 16px;gap:10px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,0.07);">
+      <span style="font-size:18px;">🔍</span>
+      <input id="loc-search" placeholder="Search for area, street name..." style="border:none;outline:none;font-size:14px;font-weight:600;width:100%;font-family:inherit;background:transparent;"/>
+    </div>
+    <!-- Use current location -->
+    <div onclick="useCurrentLocation()" style="background:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,0.07);">
+      <span style="font-size:22px;color:#2a9d6a;">📍</span>
+      <div>
+        <div style="font-size:14px;font-weight:900;color:#2a9d6a;">Use current location</div>
+        <div style="font-size:12px;color:#888;font-weight:600;margin-top:2px;">Enable GPS to detect</div>
+      </div>
+      <span style="margin-left:auto;color:#ccc;font-size:18px;">›</span>
+    </div>
+    <!-- Add new address -->
+    <div onclick="openMapScreen()" style="background:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:16px;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,0.07);">
+      <span style="font-size:22px;color:#2a9d6a;">➕</span>
+      <div style="font-size:14px;font-weight:900;color:#2a9d6a;">Add new address</div>
+      <span style="margin-left:auto;color:#ccc;font-size:18px;">›</span>
+    </div>
+    <!-- Saved addresses -->
+    <div style="font-size:12px;font-weight:800;color:#999;letter-spacing:.5px;margin-bottom:10px;">YOUR SAVED ADDRESSES</div>
+    <div onclick="setAddress('Karawal Nagar, New Delhi');closeLocModal();" style="background:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,0.07);">
+      <div style="width:42px;height:42px;background:#fff8e1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;">🏠</div>
+      <div>
+        <div style="font-size:14px;font-weight:900;color:#0d2d1a;">Home</div>
+        <div style="font-size:12px;color:#888;font-weight:600;margin-top:2px;">Karawal Nagar, New Delhi</div>
+      </div>
+      <span style="margin-left:auto;color:#ccc;font-size:18px;">›</span>
+    </div>
+    <div onclick="setAddress('NCC Bhawan, Badli, New Delhi');closeLocModal();" style="background:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,0.07);">
+      <div style="width:42px;height:42px;background:#e8f5e9;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;">🏢</div>
+      <div>
+        <div style="font-size:14px;font-weight:900;color:#0d2d1a;">Work</div>
+        <div style="font-size:12px;color:#888;font-weight:600;margin-top:2px;">NCC Bhawan, Badli, New Delhi</div>
+      </div>
+      <span style="margin-left:auto;color:#ccc;font-size:18px;">›</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAP MODAL -->
+<div id="map-modal" style="display:none;position:fixed;inset:0;z-index:998;background:#fff;flex-direction:column;">
+  <!-- Top bar -->
+  <div style="background:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);position:relative;z-index:2;">
+    <button onclick="closeMapModal()" style="background:#f0f0f0;border:none;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;">←</button>
+    <span style="font-size:16px;font-weight:900;color:#0d2d1a;">Confirm location</span>
+  </div>
+  <!-- Search -->
+  <div style="padding:10px 14px;background:#fff;z-index:2;">
+    <div style="background:#f5f5f5;border-radius:14px;display:flex;align-items:center;padding:11px 14px;gap:10px;">
+      <span>🔍</span>
+      <input id="map-search-input" placeholder="Search for a new area, locality..." style="border:none;outline:none;font-size:13px;font-weight:600;width:100%;font-family:inherit;background:transparent;" onkeydown="if(event.key==='Enter')searchMapLocation()"/>
+    </div>
+  </div>
+  <!-- Map -->
+  <div id="loc-map" style="flex:1;width:100%;"></div>
+  <!-- Bottom confirm -->
+  <div style="background:#fff;padding:16px;box-shadow:0 -4px 16px rgba(0,0,0,0.1);">
+    <div style="font-size:13px;font-weight:800;color:#555;margin-bottom:6px;">Delivering your order to</div>
+    <div style="background:#f8f8f8;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+      <span style="font-size:22px;">📍</span>
+      <div id="map-addr-text" style="font-size:13px;font-weight:700;color:#0d2d1a;flex:1;">Detecting location...</div>
+      <span style="font-size:12px;font-weight:800;color:#2a9d6a;cursor:pointer;">Change</span>
+    </div>
+    <button onclick="confirmMapLocation()" style="width:100%;background:#2a9d6a;color:#fff;border:none;border-radius:14px;padding:16px;font-weight:900;font-size:15px;cursor:pointer;">Confirm Location ▶</button>
+  </div>
+</div>
+  
+  <!-- COUNTDOWN OVERLAY -->
+  <div id="countdown-overlay" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;flex-direction:column;">
+    <canvas id="confetti-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+    <div class="cd-counting" style="display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;z-index:2;">
+      <div style="background:#fff;border-radius:28px;padding:32px 28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-width:300px;width:90vw;">
+        <div style="font-size:13px;font-weight:800;color:#2a9d6a;letter-spacing:1px;margin-bottom:6px;">ORDER PLACED ✅</div>
+        <div style="font-size:15px;font-weight:700;color:#555;margin-bottom:20px;">Your rider is on the way!</div>
+        <div style="position:relative;width:140px;height:140px;margin:0 auto 16px;">
+          <svg width="140" height="140" style="transform:rotate(-90deg)">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#e8f5ee" stroke-width="10"/>
+            <circle class="cd-ring-fill" cx="70" cy="70" r="54" fill="none" stroke="#2a9d6a" stroke-width="10" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear;"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div class="cd-rider" style="font-size:36px;transition:transform .4s ease;">🛵</div>
+            <div class="cd-time" style="font-size:26px;font-weight:900;color:#0d2d1a;line-height:1;">00:00</div>
+          </div>
+        </div>
+        <div style="font-size:14px;font-weight:700;color:#333;">Arriving in <span class="cd-mins" style="color:#2a9d6a;font-size:22px;font-weight:900;">4</span> min</div>
+        <div style="margin-top:8px;font-size:12px;color:#aaa;font-weight:600;">Sit tight! 🎉</div>
+      </div>
+    </div>
+    <div class="cd-placed" style="display:none;flex-direction:column;align-items:center;position:relative;z-index:2;">
+      <div style="background:#fff;border-radius:28px;padding:36px 28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-width:300px;width:90vw;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) forwards;">
+        <div style="font-size:64px;margin-bottom:12px;animation:floatEmoji 1.5s ease-in-out infinite;">🎉</div>
+        <div style="font-size:22px;font-weight:900;color:#0d2d1a;margin-bottom:6px;">Order Delivered!</div>
+        <div style="font-size:14px;color:#555;font-weight:600;margin-bottom:24px;">Enjoy your order! 😊</div>
+        <button onclick="closeCountdown()" style="background:linear-gradient(135deg,#2a9d6a,#1a7a4a);color:#fff;border:none;border-radius:16px;padding:14px 32px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 5px 18px rgba(42,157,106,.4);">Back to Home 🏠</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
